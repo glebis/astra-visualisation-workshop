@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Книга, курс и снова книга · Как прошёл мой год</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#212720;--paper:#faf8f0;--line:#c8c8bb;--muted:#54594f;--blue:#234db7;--red:#b53d19}
+body{margin:0 auto;padding:26px 5vw 36px;max-width:1390px;background:var(--paper);color:var(--ink);font:17px/1.45 Arial,sans-serif}
+header,.steps,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--ink);padding-bottom:15px;font-size:15px}
+header b,small{font:bold 12px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em}
+h1,h2,em{font:normal 1em/1.08 Georgia,serif;letter-spacing:-.043em;margin:0}
+h1{font-size:clamp(44px,5.7vw,85px);margin:26px 0 23px}
+h1 i{color:var(--blue)}
+.steps{padding-bottom:23px;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:10px;align-items:center}
+button{color:inherit;background:transparent;cursor:pointer;font:600 18px Arial,sans-serif;border:1px solid var(--line);border-radius:40px;padding:12px 21px}
+time,.clock{font-family:'Courier New',monospace;font-weight:500;letter-spacing:-.04em}
+button[aria-pressed=true],button:hover{background:var(--tint);border-color:currentColor}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}
+button time{margin-right:6px}
+.c0{color:var(--blue);--tint:#e2e8fb}.c1{color:var(--red);--tint:#fbe5da}
+nav:before{content:"";display:none}
+.hint,p{color:var(--muted);font-size:16px;margin:0}
+.grid{display:grid;grid-template-columns:39% 61%;margin:26px 0 20px}
+section{display:flex;flex-direction:column}
+section:first-child{padding-right:8%;border-right:1px solid var(--line)}
+section+section{padding-left:6%}
+small{color:var(--muted)}
+h2{font-size:clamp(32px,3vw,46px);margin:6px 0 8px}
+.art{flex:1;display:grid;align-items:center;margin:10px 0}
+svg{display:block;width:100%;overflow:visible}
+text{font:600 20px Arial,sans-serif;fill:currentColor}
+.flower text{text-anchor:middle}
+.clock{font-size:21px;color:var(--ink)}
+.result{font-size:19px;line-height:1.45}
+.rule{border-top:1px solid var(--line);padding:16px 0}
+footer{border-top:1px solid var(--ink);padding-top:18px}
+em{display:block;font-size:clamp(24px,2.4vw,36px);letter-spacing:-.03em}
+footer p{max-width:450px}
+[hidden]{display:none!important}
+@media(max-width:980px){.steps{justify-content:flex-start}.hint{font-size:14px}.result{font-size:17px}footer p{max-width:none}}
+@media(max-width:760px){
+body{padding:18px 5vw 26px}header{font-size:14px;gap:6px}header b,small{font-size:11px}
+h1{font-size:clamp(38px,9vw,54px);margin:20px 0}h1 i{white-space:nowrap}
+nav{width:100%;gap:6px}button{flex:1;font-size:16px;line-height:1.35;padding:7px 0;border-radius:12px}
+button time{display:block;margin:0}
+.grid{display:block;margin-top:18px}section:first-child{padding-right:0;border:0;border-bottom:1px solid var(--line);padding-bottom:20px}
+section+section{padding:20px 0 0}.flower{max-width:330px;margin:auto}.art{margin:4px 0}
+.score text{font-size:24px}.score .clock{font-size:26px}.score{margin:10px 0}
+.steps{padding-bottom:16px}p{font-size:15px}
+}
+@media(min-width:981px) and (max-height:900px){
+body{padding-top:15px;padding-bottom:12px}header{padding-bottom:10px}
+h1{font-size:min(7.4vh,5.6vw);margin:14px 0 16px}
+.steps{padding-bottom:14px}.hint{font-size:15px}
+.grid{margin:16px 0}.art{margin:5px 0}svg{max-height:30vh}
+h2{font-size:34px;margin:4px 0}.result{font-size:17px}
+.rule{padding:10px 0;font-size:15px}footer{padding-top:12px}
+}
+</style>
+<header><b>Воркшоп «Как прошёл мой год»</b><span>3 апреля 2026 · Берлин · Источник — агент</span></header>
+<main>
+<h1>Книга, курс <i>и снова книга</i></h1>
+<div class="steps"><nav aria-label="Показать сообщения до выбранного времени включительно"><button class="c0" aria-pressed="false"><time>10:00</time> Книга</button><button class="c1" aria-pressed="false"><time>10:04</time> Курс</button><button class="c0" aria-pressed="true"><time>10:09</time> Книга</button></nav>
+<p class="hint">Три вымышленных сообщения. Выберите время, чтобы увидеть шаг.</p></div>
+<div class="grid" aria-live="polite">
+<section><small>01 &nbsp; Цветок дня</small>
+<h2 id="count">2 темы</h2><p>Один лепесток на каждую тему за день.</p>
+<div class="art"><svg class="flower" viewBox="0 0 400 270" role="img" aria-label="Темы сообщений">
+<path d="M200 195 Q204 228 191 259" stroke="currentColor" stroke-width="2" fill="none"/>
+<g class="petal c0" data-at="1"><text x="84" y="48">Книга</text>
+ <g transform="translate(200 195) rotate(-47)">
+ <path fill="currentColor" fill-opacity=".09" d="M0 0 Q-76 -83 0 -154 Q76 -83 0 0"/>
+ <g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 0 Q-76 -83 0 -154"/><path d="M0 0 Q-72 -83 0 -154"/><path d="M0 0 Q-68 -83 0 -154"/><path d="M0 0 Q-64 -83 0 -154"/><path d="M0 0 Q-60 -83 0 -154"/><path d="M0 0 Q-56 -83 0 -154"/><path d="M0 0 Q-52 -83 0 -154"/><path d="M0 0 Q-48 -83 0 -154"/><path d="M0 0 Q-44 -83 0 -154"/><path d="M0 0 Q-40 -83 0 -154"/><path d="M0 0 Q-36 -83 0 -154"/><path d="M0 0 Q-32 -83 0 -154"/><path d="M0 0 Q-28 -83 0 -154"/><path d="M0 0 Q-24 -83 0 -154"/><path d="M0 0 Q-20 -83 0 -154"/><path d="M0 0 Q-16 -83 0 -154"/><path d="M0 0 Q-12 -83 0 -154"/><path d="M0 0 Q-8 -83 0 -154"/><path d="M0 0 Q-4 -83 0 -154"/><path d="M0 0 Q0 -83 0 -154"/><path d="M0 0 Q4 -83 0 -154"/><path d="M0 0 Q8 -83 0 -154"/><path d="M0 0 Q12 -83 0 -154"/><path d="M0 0 Q16 -83 0 -154"/><path d="M0 0 Q20 -83 0 -154"/><path d="M0 0 Q24 -83 0 -154"/><path d="M0 0 Q28 -83 0 -154"/><path d="M0 0 Q32 -83 0 -154"/><path d="M0 0 Q36 -83 0 -154"/><path d="M0 0 Q40 -83 0 -154"/><path d="M0 0 Q44 -83 0 -154"/><path d="M0 0 Q48 -83 0 -154"/><path d="M0 0 Q52 -83 0 -154"/><path d="M0 0 Q56 -83 0 -154"/><path d="M0 0 Q60 -83 0 -154"/><path d="M0 0 Q64 -83 0 -154"/><path d="M0 0 Q68 -83 0 -154"/><path d="M0 0 Q72 -83 0 -154"/><path d="M0 0 Q76 -83 0 -154"/></g>
+ </g></g><g class="petal c1" data-at="2"><text x="316" y="48">Курс</text>
+ <g transform="translate(200 195) rotate(47)">
+ <path fill="currentColor" fill-opacity=".09" d="M0 0 Q-76 -83 0 -154 Q76 -83 0 0"/>
+ <g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 0 Q-76 -83 0 -154"/><path d="M0 0 Q-72 -83 0 -154"/><path d="M0 0 Q-68 -83 0 -154"/><path d="M0 0 Q-64 -83 0 -154"/><path d="M0 0 Q-60 -83 0 -154"/><path d="M0 0 Q-56 -83 0 -154"/><path d="M0 0 Q-52 -83 0 -154"/><path d="M0 0 Q-48 -83 0 -154"/><path d="M0 0 Q-44 -83 0 -154"/><path d="M0 0 Q-40 -83 0 -154"/><path d="M0 0 Q-36 -83 0 -154"/><path d="M0 0 Q-32 -83 0 -154"/><path d="M0 0 Q-28 -83 0 -154"/><path d="M0 0 Q-24 -83 0 -154"/><path d="M0 0 Q-20 -83 0 -154"/><path d="M0 0 Q-16 -83 0 -154"/><path d="M0 0 Q-12 -83 0 -154"/><path d="M0 0 Q-8 -83 0 -154"/><path d="M0 0 Q-4 -83 0 -154"/><path d="M0 0 Q0 -83 0 -154"/><path d="M0 0 Q4 -83 0 -154"/><path d="M0 0 Q8 -83 0 -154"/><path d="M0 0 Q12 -83 0 -154"/><path d="M0 0 Q16 -83 0 -154"/><path d="M0 0 Q20 -83 0 -154"/><path d="M0 0 Q24 -83 0 -154"/><path d="M0 0 Q28 -83 0 -154"/><path d="M0 0 Q32 -83 0 -154"/><path d="M0 0 Q36 -83 0 -154"/><path d="M0 0 Q40 -83 0 -154"/><path d="M0 0 Q44 -83 0 -154"/><path d="M0 0 Q48 -83 0 -154"/><path d="M0 0 Q52 -83 0 -154"/><path d="M0 0 Q56 -83 0 -154"/><path d="M0 0 Q60 -83 0 -154"/><path d="M0 0 Q64 -83 0 -154"/><path d="M0 0 Q68 -83 0 -154"/><path d="M0 0 Q72 -83 0 -154"/><path d="M0 0 Q76 -83 0 -154"/></g>
+ </g></g>
+<circle cx="200" cy="195" r="10" stroke="var(--paper)" stroke-width="3" fill="currentColor"/>
+</svg></div>
+<div class="result" id="explain">У «Книги» один лепесток, хотя она встречается дважды.</div>
+</section>
+<section><small>02 &nbsp; Партитура с возвратом</small>
+<h2 id="total">3 сообщения, 1 возврат</h2><p>Точка — сообщение, цвет и строка — тема. Шаг вправо — одно сообщение.</p>
+<div class="art"><svg class="score" viewBox="0 0 636 270" role="img" aria-label="Порядок сообщений и интервалы между ними">
+<g class="return c0" data-at="3"><path d="M136 66 V38 H296 M410 38 H570 V66" stroke="currentColor" fill="none" stroke-width="1.7"/><text x="353" y="46" text-anchor="middle">9 мин</text></g>
+<path d="M94 91 H628 M94 191 H628" stroke="var(--line)" stroke-width="1.5"/>
+<text class="c0" x="0" y="98">Книга</text><text class="c1" x="0" y="198">Курс</text>
+<g data-at="2"><path d="M136 91 L353 191" stroke="currentColor" stroke-width="3"/><text x="260" y="117" text-anchor="middle">4 мин</text></g>
+<g data-at="3"><path d="M353 191 L570 91" stroke="currentColor" stroke-width="3"/><text x="446" y="117" text-anchor="middle">5 мин</text></g>
+<g data-at="1" class="c0"><path d="M136 91 V220" stroke="#b3b0a7" stroke-dasharray="3 5"/>
+ <circle class="note" cx="136" cy="91" r="14" fill="currentColor" stroke="var(--paper)" stroke-width="4"/>
+ <text class="clock" x="136" y="250" text-anchor="middle">10:00</text></g><g data-at="2" class="c1"><path d="M353 191 V220" stroke="#b3b0a7" stroke-dasharray="3 5"/>
+ <circle class="note" cx="353" cy="191" r="14" fill="currentColor" stroke="var(--paper)" stroke-width="4"/>
+ <text class="clock" x="353" y="250" text-anchor="middle">10:04</text></g><g data-at="3" class="c0"><path d="M570 91 V220" stroke="#b3b0a7" stroke-dasharray="3 5"/>
+ <circle class="note" cx="570" cy="91" r="14" fill="currentColor" stroke="var(--paper)" stroke-width="4"/>
+ <text class="clock" x="570" y="250" text-anchor="middle">10:09</text></g></svg></div>
+<div class="result" id="stats">4 мин + 5 мин = 9 мин. Возврат один, поэтому медиана тоже 9 мин.</div>
+</section>
+</div>
+<p class="rule">Возврат — три сообщения подряд на две темы (А → Б → А). Соединяем сообщения одного источника за день с паузами до 30 минут включительно. По этим паузам нельзя судить о занятости или внимании.</p>
+</main>
+<footer><em id="fact">К теме «Книга» вернулись через 9 минут.</em><p>Чем автор занимался между сообщениями?</p></footer>
+<script>
+const buttons=[...document.querySelectorAll('button')];
+const fields=['count','explain','total','stats','fact'].map(id=>document.getElementById(id));
+const captions=[
+['1 тема','«Книга» даёт первый лепесток.','1 сообщение','Для интервала нужна ещё одна точка.','В 10:00 появилась «Книга».'],
+['2 темы','«Курс» добавляет второй лепесток.','2 сообщения, 0 возвратов','От «Книги» до «Курса» прошло 4 минуты.','В 10:04 появилась вторая тема.'],
+fields.map(el=>el.textContent)];
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach((item,j)=>item.setAttribute('aria-pressed',j===i));
+ fields.forEach((el,j)=>el.textContent=captions[i][j]);
+ document.querySelectorAll('[data-at]').forEach(el=>el.toggleAttribute('hidden',Number(el.dataset.at)>i+1));
+});
+</script></html>

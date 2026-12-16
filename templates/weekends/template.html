@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:"><title>Выходные · Практикум Astra</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 16px 70px;background:#f7eed7;color:#15232f;max-width:950px;font:16px/1.45 Arial,sans-serif}h1{font-size:clamp(43px,8vw,95px);margin:14px 0 2px;letter-spacing:-.05em}p{margin:0 0 14px}figure{margin:28px 0 10px}svg{display:block;width:100%;height:auto}button{font:inherit;margin:5px 5px 5px 0;padding:7px 12px;border:1px solid #15232f;background:transparent;border-radius:4px}textarea{width:100%;min-height:110px;padding:8px;font:14px monospace}details{margin-top:24px}#msg{min-height:1.55em;color:#8a2720}small{display:block}
+</style><main><h1>Выходные</h1><p>События по часам. Синее вверх, оранжевое вниз.</p><figure id="chart"></figure><p id="stat"></p><small>Пустые часы не были записаны. Точка на оси означает, что записано два нуля.</small><details id="edit"><summary>Изменить таблицу</summary><label>CSV<textarea id="csv" spellcheck="false"></textarea></label><button id="draw">Построить</button><button id="reset">Учебные данные</button></details><div id="msg" role="status"></div><button id="svg">Сохранить SVG</button><button id="png">Сохранить PNG</button></main><script>
+const demo="date,hour,blue,orange\n2026-04-05,5,10,3\n2026-04-05,6,5,1\n2026-04-11,6,10,3\n2026-04-11,7,2,3\n2026-04-11,8,4,3\n2026-04-11,9,4,1\n2026-04-11,10,4,5\n2026-04-11,11,1,2\n2026-04-11,12,8,5\n2026-04-11,13,2,6\n2026-04-12,7,3,1\n2026-04-12,8,11,2\n2026-04-12,9,9,4\n2026-04-18,6,7,1\n2026-04-18,7,11,2\n2026-04-18,8,4,0\n2026-04-18,9,5,3\n2026-04-18,10,3,6\n2026-04-18,11,11,3\n2026-04-18,12,8,2\n2026-04-18,13,9,4\n2026-04-18,14,8,2\n2026-04-18,15,4,4\n2026-04-18,16,11,2\n2026-04-19,3,7,4\n2026-04-19,4,8,1\n2026-04-19,5,7,5\n2026-04-19,6,10,6\n2026-04-19,7,2,1\n2026-04-25,6,10,6\n2026-04-25,7,6,1\n2026-04-25,8,6,4\n2026-04-25,9,7,4\n2026-04-25,10,1,5\n2026-04-25,11,3,4\n2026-04-25,12,4,4\n2026-04-25,13,5,6\n2026-04-25,14,10,4\n2026-04-25,15,7,0\n2026-04-25,16,7,1\n2026-04-26,15,7,0\n2026-04-26,16,3,5\n2026-04-26,17,1,4\n2026-05-02,11,10,3\n2026-05-02,12,9,6\n2026-05-02,13,8,5\n2026-05-02,14,8,0\n2026-05-03,4,7,3\n2026-05-03,5,6,1\n2026-05-09,12,2,2\n2026-05-09,13,11,3\n2026-05-09,14,10,5\n2026-05-09,15,5,1\n2026-05-09,16,5,2\n2026-05-09,17,11,6\n2026-05-09,18,9,2\n2026-05-10,4,11,4\n2026-05-10,5,0,4\n2026-05-10,6,6,1\n2026-05-10,7,2,4\n2026-05-10,8,11,6\n2026-05-10,9,10,3\n2026-05-10,10,0,4\n2026-05-16,14,1,0\n2026-05-16,15,9,6\n2026-05-16,16,4,3\n2026-05-16,17,11,3\n2026-05-16,18,7,4\n2026-05-16,19,8,3\n2026-05-16,20,6,6\n2026-05-16,21,2,1\n2026-05-16,22,2,6\n2026-05-23,5,11,5\n2026-05-23,6,4,3\n2026-05-23,7,0,6\n2026-05-23,8,1,2\n2026-05-23,9,8,5\n2026-05-23,10,2,6\n2026-05-24,16,3,2\n2026-05-24,17,1,1\n2026-05-24,18,9,5\n",$=x=>document.getElementById(x);
+let art='',height=0;
+function parse(raw){
+ const lines=raw.trim().replace(/^\uFEFF/,'').split(/\r?\n/);if(lines.shift()!=='date,hour,blue,orange')throw Error('Нужны колонки date,hour,blue,orange.');
+ const seen=new Set(),rows=[];
+ for(const [i,l] of lines.entries()){
+  const m=l.match(/^(\d{4}-\d\d-\d\d),(\d{1,2}),(\d{1,6}),(\d{1,6})$/);
+  if(!m)throw Error('Строка '+(i+2)+': проверьте дату, час и два числа.');
+  const d=new Date(m[1]+'T00:00:00Z'),h=+m[2],id=m[1]+'T'+h;
+  if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==m[1]||![0,6].includes(d.getUTCDay())||h>23||seen.has(id))throw Error('Строка '+(i+2)+': нужна уникальная дата выходного и час 0–23.');
+  seen.add(id);const sat=d.getUTCDay()===6;rows.push({wk:new Date(+d-(sat?0:86400000)).toISOString().slice(0,10),j:sat?0:1,h,a:+m[3],b:+m[4]})
+ }
+ const weeks=[...new Set(rows.map(r=>r.wk))].sort();if(!weeks.length||weeks.length>30)throw Error('Нужны данные за 1–30 выходных.');
+ return {rows,weeks}
+}
+function render(raw){
+ const {rows,weeks}=parse(raw),M=Math.max(1,...rows.flatMap(r=>[r.a,r.b])), Y=77, G=54; height=Y+weeks.length*G+26;
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="'+height+'" viewBox="0 0 800 '+height+'" role="img"><title>Выходные: два вида событий по часу</title><rect width="800" height="'+height+'" fill="#f7eed7"/><g font-family="Arial,sans-serif" fill="#15232f">';
+ for(let j=0;j<2;j++){let x=96+j*356;s+='<text x="'+(x+140)+'" y="24" text-anchor="middle" font-size="21">'+(j?'Воскресенье':'Суббота')+'</text>';for(let h of [0,12,23])s+='<text x="'+(x+h*11.7)+'" y="48" text-anchor="middle" font-size="12">'+String(h).padStart(2,'0')+'</text>'}
+ for(const [i,k] of weeks.entries()){
+  const y=Y+i*G;
+  s+='<text x="8" y="'+(y+4)+'" font-size="12">'+k.slice(8)+'.'+k.slice(5,7)+'</text>';
+  for(let j=0;j<2;j++){
+   const x=96+j*356, data=rows.filter(v=>v.wk===k&&v.j===j);
+   s+='<path d="M'+x+' '+y+'h274" stroke="#958d7a" stroke-width=".8" '+(!data.length?'stroke-dasharray="3 4"':'')+'/>';
+   for(const v of data){const xx=x+v.h*11.7;if(v.a)s+='<path d="M'+(xx-1.6)+' '+y+'v-'+(v.a*21/M)+'" stroke="#224479" stroke-width="2.8"/>';if(v.b)s+='<path d="M'+(xx+1.6)+' '+y+'v'+(v.b*21/M)+'" stroke="#ab431d" stroke-width="2.8"/>';if(!v.a&&!v.b)s+='<circle cx="'+xx+'" cy="'+y+'" r="1.5"/>'}
+  }
+ }
+ art=s+'</g></svg>';$('chart').innerHTML=art;$('stat').textContent=rows.length+' записанных часов · '+weeks.length+' выходных · общая шкала до '+M+' событий на час.';$('msg').textContent='';
+}
+function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),500)}
+$('csv').value=demo;render(demo);
+$('draw').onclick=()=>{try{render($('csv').value);$('edit').open=false}catch(e){$('msg').textContent=e.message}};
+$('reset').onclick=()=>{$('csv').value=demo;render(demo)};
+$('svg').onclick=()=>save(new Blob([art],{type:'image/svg+xml'}),'weekends.svg');
+$('png').onclick=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=1600;c.height=height*2;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(blob=>save(blob,'weekends.png'))};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art)};
+</script>
