@@ -1,6 +1,6 @@
 ---
 name: editorial-design
-description: Compose a publication from real content across pages, spreads, posters, slides and responsive articles. Use when the open question is hierarchy, pacing, reading order or adaptation of a publication to another medium. Triggers on editorial layout, report design, publication design, handout, poster layout, magazine spread, slide composition, вёрстка издания, плакат, разворот, макет отчёта.
+description: Compose a publication from real content across pages, spreads, posters, slides and responsive articles. Use when the open question is hierarchy, pacing, reading order or adaptation of a publication to another medium. Triggers on editorial layout, report design, publication design, handout, poster layout, magazine spread, slide composition.
 handoffs:
   - to: art-direction
     when: the visual concept is open and competing treatments need comparison before rollout

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Арт-дирекция · Humane</title>
+<title>Art direction · Humane</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f6f1;color:#20241f;font:16px/1.45 system-ui,sans-serif}
@@ -82,41 +82,41 @@ dialog img.full{max-height:none;max-width:none}
 @media(max-width:720px){.grid{gap:26px}header{gap:5px}h1{margin-top:18px}.actions button{width:100%}}
 </style>
 <main>
-<header><strong>Humane / Арт-дирекция</strong><div class="row"><button id="ping" hidden>Тест связи</button><span id="delivery" role="status" aria-live="polite"></span><span id="status" role="status"></span><select id="history" aria-label="История раундов"></select></div></header>
+<header><strong>Humane / Art direction</strong><div class="row"><button id="ping" hidden>Test connection</button><span id="delivery" role="status" aria-live="polite"></span><span id="status" role="status"></span><select id="history" aria-label="Round history"></select></div></header>
 <h1 id="question"></h1><p id="changes"></p>
 <div id="playback" class="row" hidden>
-<button id="play" class="primary">Запустить все</button><button id="restart">Сначала</button>
+<button id="play" class="primary">Play all</button><button id="restart">Restart</button>
 <span id="clock"></span>
-<label><input id="reduce" type="checkbox">Меньше движения</label>
-<button id="mode">Показать снимки</button>
+<label><input id="reduce" type="checkbox">Reduce motion</label>
+<button id="mode">Show snapshots</button>
 </div>
 <div id="directions" class="grid"></div>
-<h2 id="heading">Референсы</h2>
+<h2 id="heading">References</h2>
 <div id="refs" class="grid"></div>
 <section id="extra">
-<h2>Свои референсы</h2>
+<h2>Your references</h2>
 <div id="drop">
 <div class="row">
-<input id="url" type="url" aria-label="Ссылка на референс" placeholder="Вставьте ссылку">
-<button id="add">Добавить ссылку</button>
-<button id="pick">Выбрать картинки</button>
+<input id="url" type="url" aria-label="Reference URL" placeholder="Paste a link">
+<button id="add">Add link</button>
+<button id="pick">Choose images</button>
 <input hidden id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple>
 </div>
-<small>Вставьте скриншот через ⌘V или Ctrl+V либо перетащите сюда. PNG, JPEG, WebP до 8 МБ каждый. Ссылки сохраняются без загрузки.</small>
+<small>Paste a screenshot with ⌘V or Ctrl+V, or drop it here. PNG, JPEG or WebP up to 8 MB each. Links are saved without being opened.</small>
 <div id="added" class="grid"></div>
 </div>
 </section>
-<h2 id="next">Следующий раунд</h2>
+<h2 id="next">Next round</h2>
 <div class="grid">
-<label>Что сохранить<textarea id="keep" placeholder="Например, ритм строк из № 1"></textarea></label>
-<label>Что изменить<textarea id="change" placeholder="Чего не хватает или что стоит попробовать?"></textarea></label>
+<label>What to keep<textarea id="keep" placeholder="For example, the spacing in option 1"></textarea></label>
+<label>What to change<textarea id="change" placeholder="What is missing or worth trying?"></textarea></label>
 </div>
 <div class="actions" id="actions"></div>
 <p role="alert" id="error"></p>
 <p id="info" class="muted"></p>
 </main>
 <div class="toast" role="status" id="notice"></div>
-<dialog id="zoom"><div class="toast" role="status" id="zoomNotice"></div><div class="row"><button id="close">Закрыть</button><button id="size">1:1</button><button id="copyLarge">Скопировать</button><span id="caption"></span></div><img id="large" alt=""></dialog>
+<dialog id="zoom"><div class="toast" role="status" id="zoomNotice"></div><div class="row"><button id="close">Close</button><button id="size">1:1</button><button id="copyLarge">Copy image</button><span id="caption"></span></div><img id="large" alt=""></dialog>
 <script>
 const $=id=>document.getElementById(id)
 function el(tag,text,cls){
@@ -148,9 +148,9 @@ async function copyImage(img){
  try{
   // Start the clipboard write within the click gesture, including on Safari.
   await navigator.clipboard.write([new ClipboardItem({'image/png':asPNG(img)})])
-  notify('Изображение скопировано')
+  notify('Image copied')
  }catch{
-  notify('Браузер не разрешил копирование. Откройте меню картинки и выберите «Копировать изображение».')
+  notify('The browser blocked copying. Open the image menu and choose Copy image.')
  }
 }
 $('copyLarge').onclick=()=>copyImage($('large'))
@@ -162,13 +162,13 @@ function preview(src,title){
   $('caption').textContent=title
   $('zoom').showModal()
  },'preview')
- b.setAttribute('aria-label','Увеличить · '+title)
+ b.setAttribute('aria-label','Enlarge · '+title)
  const img=el('img')
  img.alt=title
  b.append(img)
  const wrap=el('div',null,'media')
- const copy=button('Скопировать',()=>copyImage(img),'copy')
- copy.setAttribute('aria-label','Скопировать изображение · '+title)
+ const copy=button('Copy image',()=>copyImage(img),'copy')
+ copy.setAttribute('aria-label','Copy image · '+title)
  img.onload=()=>{
   const ratio=img.naturalWidth/img.naturalHeight
   wrap.style.setProperty('--ratio',ratio)
@@ -179,7 +179,7 @@ function preview(src,title){
  return wrap
 }
 $('close').onclick=()=>$('zoom').close()
-$('size').onclick=()=>$('size').textContent=$('large').classList.toggle('full')?'Вписать':'1:1'
+$('size').onclick=()=>$('size').textContent=$('large').classList.toggle('full')?'Fit':'1:1'
 function source(url,text){
  const a=el('a',text)
  a.href=url
@@ -188,8 +188,8 @@ function source(url,text){
  return a
 }
 let round,latest,choice,locked,added=[],pending=0,sending=false
-const votes={open:'Без предпочтений',keep:'Оставить',exclude:'Исключить',replace:'Найти замену'}
-const labels={explore:'Показать варианты',replace:'Пересобрать подборку',refine:'Доработать',approve:'Утвердить вариант'}
+const votes={open:'No preference',keep:'Keep',exclude:'Exclude',replace:'Replace'}
+const labels={explore:'Request directions',replace:'Revise references',refine:'Request revision',approve:'Approve direction'}
 let frames=[],elapsed=0,started=0,playing=false,raf,live=false
 $('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches
 function updateTime(){
@@ -197,7 +197,7 @@ function updateTime(){
  if(elapsed>=round.duration)playing=false
  const seconds=Math.floor(elapsed)
  $('clock').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
- const label=playing?'Пауза':elapsed>=round.duration?'Повторить':elapsed?'Продолжить':'Запустить все'
+ const label=playing?'Pause':elapsed>=round.duration?'Replay':elapsed?'Resume':'Play all'
  if($('play').textContent!==label)$('play').textContent=label
  const state={type:'art-direction:tick',elapsed,duration:round.duration,playing,reducedMotion:$('reduce').checked}
  for(const frame of frames)frame.contentWindow?.postMessage(state,'*')
@@ -220,14 +220,14 @@ function showLive(on){
   frame.hidden=!live
   frame.parentNode.classList.toggle('playing',live)
  }
- $('mode').textContent=live?'Показать снимки':'Показать в движении'
+ $('mode').textContent=live?'Show snapshots':'Show live previews'
  for(const id of ['play','restart','clock'])$(id).hidden=!live
  $('reduce').parentNode.hidden=!live
  if(live)updateTime()
 }
 function mountStudy(media,d){
  const frame=el('iframe')
- frame.title='Просмотр · '+d.title
+ frame.title='Live preview · '+d.title
  frame.setAttribute('sandbox','allow-scripts')
  if(!/^[a-f0-9]{64}\.html$/.test(d.live))return
  frame.src=d.live
@@ -254,7 +254,7 @@ function select(n){
  document.querySelectorAll('.choose').forEach((b,i)=>{
   b.setAttribute('aria-pressed',choice===i+1)
   const title=round.directions[i].title
-  b.textContent=choice===i+1?'Выбрано · '+title:'Взять за основу · '+title
+  b.textContent=choice===i+1?'Selected · '+title:'Choose · '+title
   b.setAttribute('aria-label',b.textContent+' · '+(i+1))
  })
 }
@@ -268,7 +268,7 @@ function render(){
  const first=round.stage==='references'
  $('question').textContent=round.question
  $('changes').textContent=round.changes||''
- $('heading').textContent=first?'Референсы · '+round.references.length:'На чём основаны варианты'
+ $('heading').textContent=first?'References · '+round.references.length:'References behind these directions'
  $('directions').replaceChildren()
  $('refs').replaceChildren()
  $('actions').replaceChildren()
@@ -278,7 +278,7 @@ function render(){
  $('drop').querySelector('.row').hidden=$('drop').querySelector('small').hidden=locked
  $('url').value=''
  added=[]
- $('next').textContent=locked?'Ваш ответ':'Следующий раунд'
+ $('next').textContent=locked?'Your feedback':'Next round'
  for(const id of ['keep','change']){
   $(id).value=f?.[id]||''
   $(id).readOnly=locked
@@ -290,7 +290,7 @@ function render(){
   if(d.live)mountStudy(media,d)
   const b=button('',()=>select(choice===i+1?null:i+1),'choose')
   b.disabled=locked
-  card.append(media,b,el('h3',i+1+' · '+d.title),el('small','Референсы № '+d.refs.join(', ')),el('p',d.idea),el('p','Компромисс · '+d.cost,'muted'))
+  card.append(media,b,el('h3',i+1+' · '+d.title),el('small','References · '+d.refs.join(', ')),el('p',d.idea),el('p','Trade-off · '+d.cost,'muted'))
   $('directions').append(card)
  }
  $('playback').hidden=!frames.length
@@ -300,7 +300,7 @@ function render(){
   const card=el('article'), controls=el('div',null,'controls')
   const s=el('div',null,'votes'),note=el('textarea')
   s.setAttribute('role','radiogroup')
-  s.setAttribute('aria-label','Решение · '+r.title)
+  s.setAttribute('aria-label','Decision · '+r.title)
   const selected=f?.references[i].vote||(r.pinned?'keep':'open')
   for(const [value,text] of Object.entries(votes)){
    if(locked?value!==selected:r.pinned&&value==='open')continue
@@ -313,13 +313,13 @@ function render(){
    label.append(radio,text)
    s.append(label)
   }
-  note.setAttribute('aria-label','Комментарий · '+r.title)
-  note.placeholder='Что взять или убрать?'
+  note.setAttribute('aria-label','Comment · '+r.title)
+  note.placeholder='What should we keep or leave out?'
   note.value=f?.references[i].note||''
   note.readOnly=locked
   note.hidden=locked&&!note.value
   controls.append(s,note)
-  card.append(preview(r.image,r.title),el('h3','№ '+(i+1)+' · '+r.title),r.url?source(r.url,r.source+' ↗'):el('small',r.source),el('p','Берём · '+r.take),el('p','Оставим за кадром · '+r.avoid,'muted'),controls)
+  card.append(preview(r.image,r.title),el('h3','№ '+(i+1)+' · '+r.title),r.url?source(r.url,r.source+' ↗'):el('small',r.source),el('p','Borrow · '+r.take),el('p','Leave out · '+r.avoid,'muted'),controls)
   $('refs').append(card)
  })
  if(f){
@@ -330,19 +330,19 @@ function render(){
    $('actions').append(button(labels[action],()=>submit(action),$('actions').childElementCount?'':'primary'))
   }
  }
- $('info').textContent=locked?(f.action==='approve'?'Решение сохранено.':round.number<latest?'Откройте следующий раунд в истории.':'Ответ сохранён локально. Новый раунд появится здесь. Если агент уже закончил работу, напишите в чате «Продолжай».'):'Ответ сохранится в проекте после выбора действия. Новый раунд готовит агент. Черновик исчезнет при перезагрузке.'
- $('status').textContent=locked?'Ответ сохранён':first?'Подборка':'Варианты'
+ $('info').textContent=locked?(f.action==='approve'?'Decision saved.':round.number<latest?'Open the next round in the history menu.':'Feedback saved locally. The next round will appear here. If the agent has stopped, say “Continue” in chat.'):'Choose an action to save your feedback. The agent prepares the next round. Reloading discards unsaved edits.'
+ $('status').textContent=locked?'Feedback saved':first?'References':'Directions'
 }
 function error(msg){$('error').textContent=msg}
 function attach(item){
  const card=el('article'),note=el('textarea')
- note.placeholder='Чем интересен этот пример?'
- note.setAttribute('aria-label','Комментарий к своему примеру')
+ note.placeholder='What stands out in this example?'
+ note.setAttribute('aria-label','Comment on your reference')
  note.value=item.note||''
  note.readOnly=locked
  note.oninput=()=>item.note=note.value
- card.append(item.url?source(item.url,item.url):preview(item.image||'data:image/'+item.mime+';base64,'+item.data,'Свой пример'),note)
- if(!locked)card.append(button('Убрать',()=>{added=added.filter(x=>x!==item);card.remove()}))
+ card.append(item.url?source(item.url,item.url):preview(item.image||'data:image/'+item.mime+';base64,'+item.data,'Your reference'),note)
+ if(!locked)card.append(button('Remove',()=>{added=added.filter(x=>x!==item);card.remove()}))
  added.push(item)
  $('added').append(card)
 }
@@ -356,7 +356,7 @@ function addURL(){
   $('url').value=''
   error('')
   return true
- }catch{error('Вставьте полную ссылку с http или https.');return false}
+ }catch{error('Paste a full link starting with http or https.');return false}
 }
 $('add').onclick=addURL
 $('url').onkeydown=e=>{if(e.key==='Enter')addURL()}
@@ -364,14 +364,14 @@ $('pick').onclick=()=>$('files').click()
 function files(list){
  if(locked||sending)return
  for(const file of list){
-  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8388608){error('Нужен PNG, JPEG или WebP до 8 МБ.');continue}
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>8388608){error('Choose a PNG, JPEG or WebP up to 8 MB.');continue}
   const reader=new FileReader()
   pending++
   reader.onload=()=>{
    attach({mime:file.type.split('/')[1],data:reader.result.split(',')[1],note:''})
-   notify('Картинка добавлена в «Свои референсы»')
+   notify('Image added to your references')
   }
-  reader.onerror=()=>error('Не удалось прочитать файл.')
+  reader.onerror=()=>error('Could not read the file.')
   reader.onloadend=()=>pending--
   reader.readAsDataURL(file)
  }
@@ -394,9 +394,9 @@ document.ondrop=e=>{
 }
 async function submit(action){
  if(sending||locked||!addURL())return
- if(pending)return error('Дождитесь загрузки картинок.')
- if(action==='approve'&&!choice)return error('Сначала выберите основу.')
- if(action==='approve'&&!confirm('Завершить работу и утвердить «'+round.directions[choice-1].title+'»?'))return
+ if(pending)return error('Wait for images to finish loading.')
+ if(action==='approve'&&!choice)return error('Choose a direction first.')
+ if(action==='approve'&&!confirm('Finish and approve «'+round.directions[choice-1].title+'»?'))return
  const references=[...document.querySelectorAll('#refs article')].map(c=>({vote:c.querySelector('input:checked').value,note:c.querySelector('textarea').value}))
  const body={number:round.number,action,choice,references,added,keep:$('keep').value,change:$('change').value}
  sending=true
@@ -404,7 +404,7 @@ async function submit(action){
   const response=await fetch('/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   if(!response.ok)return error(await response.json())
   await load(round.number)
- }catch{error('Проверьте соединение с локальной доской.')}finally{sending=false}
+ }catch{error('Check the connection to the local board.')}finally{sending=false}
 }
 async function load(n){
  round=await (await fetch('/round/'+n)).json()
@@ -413,18 +413,18 @@ async function load(n){
  window.scrollTo(0,0)
 }
 $('history').onchange=e=>{
- if(pending||sending||(!locked&&!confirm('Открыть историю? Несохранённые правки исчезнут.'))){e.target.value=round.number;return}
+ if(pending||sending||(!locked&&!confirm('Open history and discard unsaved changes?'))){e.target.value=round.number;return}
  load(+e.target.value)
 }
-const progress={sent:'Отправлено',received:'Агент получил',working:'В работе',done:'Обработано',ready:'Новый раунд готов'}
+const progress={sent:'Sent',received:'Agent received',working:'In progress',done:'Handled',ready:'New round ready'}
 let lastDelivery=''
 function delivery(event){
  if(!event)return
  const token=event.id+event.status
  if(lastDelivery===token)return
  lastDelivery=token
- const kind=event.id.startsWith('ping-')?'Тест · ':event.id.startsWith('note-')?'Заметка · ':''
- $('delivery').textContent=kind+'Раунд '+event.number+' · '+progress[event.status]
+ const kind=event.id.startsWith('ping-')?'Test · ':event.id.startsWith('note-')?'Note · ':''
+ $('delivery').textContent=kind+'Round '+event.number+' · '+progress[event.status]
 }
 $('ping').onclick=async()=>{
  $('ping').disabled=true
@@ -432,7 +432,7 @@ $('ping').onclick=async()=>{
   const res=await fetch('/ping',{method:'POST'})
   if(!res.ok)throw Error()
   delivery({id:await res.json(),number:latest,status:'sent'})
- }catch{error('Проверьте соединение с локальной доской.')}
+ }catch{error('Check the connection to the local board.')}
  finally{setTimeout(()=>$('ping').disabled=false,3000)}
 }
 async function poll(){
@@ -444,12 +444,12 @@ async function poll(){
   if(latest!==n){
    latest=n
    $('history').replaceChildren()
-   for(let i=n;i>=1;i--)$('history').add(new Option('Раунд '+i,i))
+   for(let i=n;i>=1;i--)$('history').add(new Option('Round '+i,i))
    if(round)$('history').value=round.number
   }
   if(follow)await load(n)
-  else if(!locked&&(n>round.number||answered)&&!sending)$('status').textContent='Есть новый ответ. Обновите страницу.'
- }catch{$('status').textContent='Нет связи с доской'}
+  else if(!locked&&(n>round.number||answered)&&!sending)$('status').textContent='New feedback available. Reload the page.'
+ }catch{$('status').textContent='Board disconnected'}
  setTimeout(poll,2000)
 }
 poll()

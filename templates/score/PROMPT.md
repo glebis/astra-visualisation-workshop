@@ -1,14 +1,14 @@
-# Партитура
+# Score · Prompt for Astra or another agent
 
-Работай только с учебной таблицей ниже. Не открывай мои файлы, аккаунты или интернет. Проверь три сообщения, посчитай два переключения и один возврат через девять минут. Скажи, почему девять минут не измеряют потерю внимания. Сохрани время каждой строки.
+Use only the fictional table below. Stay offline and do not open my files or accounts. Keep all three timestamps. Count topic changes and returns. Calculate the elapsed time between the two Book messages. Explain why the gap cannot tell us how much attention was lost.
 
-Верни CSV с теми же полями и короткую контрольную сумму. Не генерируй график или CSS: я открою готовый template.html и подставлю CSV в «Изменить таблицу».
+Return CSV with the same fields and a short check of the counts. I will paste it into **Edit data** in the existing template, so leave the drawing and CSS to the template.
 
 ```csv
 date,topic,source,time,minutes
-2026-04-03,Книга,агент,10:00,
-2026-04-03,Курс,агент,10:04,
-2026-04-03,Книга,агент,10:09,
+2026-04-03,Book,agent,10:00,
+2026-04-03,Course,agent,10:04,
+2026-04-03,Book,agent,10:09,
 ```
 
-Проверка для участника: Три точки на двух дорожках, два перехода и один возврат через 9 минут.
+**Check your result.** Three dots on two tracks show two switches and one return after nine minutes.

@@ -31,3 +31,26 @@ assert "default-src 'none'" in h and not re.search(r'<(?:script|img)[^>]+src="ht
 for p in (a/'year.html',a/'day.html',a/'starter.csv',a/'example.csv'):
  assert not re.search(r'/Users/|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|BEGIN .*PRIVATE KEY|api_key[=:]|text_samples',p.read_text()),p.name
 print('PASS: 8 skills, 3 synchronized downloads, 5 SVG, fictional fixture 3/2/9, offline policy')
+
+# Standalone views must work even when participants download just one file.
+templates = root / 'templates'
+views = ('flowers', 'topics', 'score', 'records', 'cross', 'weekends')
+for name in views:
+    folder = templates / name
+    page = (folder / 'template.html').read_text()
+    fixture = (folder / 'example.csv').read_text().strip()
+    sample, _ = json.JSONDecoder().raw_decode(page.split('const demo=', 1)[1])
+    assert sample.strip() == fixture, name
+    assert "default-src 'none'" in page and 'lang="en"' in page, name
+    if name != 'weekends':
+        bundle = re.search(m.re, page)
+        assert bundle and bundle.groups()[1:] == m.groups()[1:], name
+        assert fixture in (folder / 'PROMPT.md').read_text(), name
+    for filename in ('README.md', 'PROMPT.md'):
+        assert (folder / filename).is_file()
+for p in [root / 'README.md', root / 'TEST-PROMPT.md', *s.rglob('*'), *templates.rglob('*')]:
+    if p.suffix in {'.md', '.html', '.svg', '.csv', '.json', '.yaml', '.py'}:
+        text = p.read_text(encoding='utf-8')
+        assert not re.search(r'[\u0400-\u04ff]', text), p
+        assert not re.search(r'/Users/|/home/|file:///', text), p
+print('PASS: 6 standalone examples, embedded skills and prompts, English coverage')

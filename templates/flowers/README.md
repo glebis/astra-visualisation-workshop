@@ -1,13 +1,13 @@
-# Цветы
+# Flowers
 
-Сколько разных дел я затрагивал за месяц?
+How many distinct topics did I work on each month?
 
-1. Откройте скачанный [template.html](template.html) в браузере.
-2. Откройте «Изменить таблицу» и поставьте свои обезличенные данные вместо [учебного CSV](example.csv).
-3. Нажмите «Построить», затем экспортируйте SVG или PNG.
+1. Open the downloaded [template](template.html) in a browser.
+2. Select **Edit data** and replace the [sample CSV](example.csv) with your anonymised rows.
+3. Choose **Draw chart**, then **Save SVG** or **Save PNG**.
 
-**Как проверить пример.** Апрель — 2 уникальные темы, май — 1. Повтор темы не добавляет лепесток.
+**Check the example.** April has two topics and May has one. A repeated topic adds no extra petal.
 
-[Готовый запрос для Astra или другого агента](PROMPT.md).
+[Copy the prompt for Astra or another agent](PROMPT.md).
 
-Контур и стебель перенесены из исходного рендера My year in bloom. Высоту стебля определяет число строк, лепестки — число разных тем. Точки переключения из авторского отчёта не рисуем без соответствующих данных.
+The outline and stem follow the original *My Year in Bloom* design. Stem height reflects the number of entries. Petals count distinct topics. This example omits the switch markers from the original because the input does not establish those switches.

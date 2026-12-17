@@ -1,11 +1,11 @@
-# Темы
+# Topics
 
-Что возвращалось из месяца в месяц?
+What kept coming back from month to month?
 
-1. Откройте скачанный [template.html](template.html) в браузере.
-2. Откройте «Изменить таблицу» и поставьте свои обезличенные данные вместо [учебного CSV](example.csv).
-3. Нажмите «Построить», затем экспортируйте SVG или PNG.
+1. Open the downloaded [template](template.html) in a browser.
+2. Select **Edit data** and replace the [sample CSV](example.csv) with your anonymised rows.
+3. Choose **Draw chart**, then **Save SVG** or **Save PNG**.
 
-**Как проверить пример.** Книга — 2 дня в марте и 1 в апреле; Курс — 2 дня в апреле. Повтор в один день не удваивает ячейку.
+**Check the example.** Book appears on two days in March and one in April. Course appears on two days in April. Repeating a topic on one date counts once.
 
-[Готовый запрос для Astra или другого агента](PROMPT.md).
+[Copy the prompt for Astra or another agent](PROMPT.md).

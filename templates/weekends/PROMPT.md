@@ -1,10 +1,10 @@
-# Запрос для Astra
+# Weekends · Prompt for Astra or another agent
 
-Возьми только перечисленные здесь вымышленные строки. Не ищи мои файлы, не используй интернет и не рисуй новый график. Собери CSV с колонками date,hour,blue,orange. date — местная дата, hour — целое от 0 до 23. Голубая и оранжевая метки — два вида событий, не минуты. Не достраивай отсутствующие часы.
+Use only the fictional observations below. Stay offline and leave my files untouched. Prepare CSV with the header date,hour,blue,orange. Use the local date and an integer hour from 0 to 23. Blue and orange count two event types. Keep unobserved hours missing.
 
-Сб 4 апреля 2026: 09:00 — синие 4, оранжевые 1; 16:00 — синие 2, оранжевые 0.
-Вс 5 апреля 2026: 11:00 — синие 3, оранжевые 5.
-Сб 11 апреля 2026: 08:00 — синие 0, оранжевые 2; 14:00 — синие 7, оранжевые 3.
-Вс 12 апреля 2026: строк нет.
+- Saturday 4 April 2026 at 09:00 — 4 blue and 1 orange. At 16:00 — 2 blue and 0 orange.
+- Sunday 5 April at 11:00 — 3 blue and 5 orange.
+- Saturday 11 April at 08:00 — 0 blue and 2 orange. At 14:00 — 7 blue and 3 orange.
+- Sunday 12 April has no observations.
 
-Проверь: всего пять наблюдаемых часов, максимум одной серии на час — 7. Последнее воскресенье отсутствует в данных, а не равно нулю. Верни CSV, который можно вставить в template.html.
+Return CSV I can paste into the existing template. Check that there are five observed hours and the largest hourly count for either series is seven. Explain why the final Sunday should be blank. Leave the drawing to the template.

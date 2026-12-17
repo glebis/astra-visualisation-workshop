@@ -93,16 +93,16 @@ class BoardTest(unittest.TestCase):
 
     def test_language_and_live_revision(self):
         template = (board.SKILL / "assets/board.html").read_text()
-        self.assertNotRegex(board.localize(template, "en"), "[А-яёЁ]")
+        self.assertIn('lang="en"', board.localize(template, "en"))
         self.assertEqual(board.localize(template, "ru"), template)
-        self.assertEqual(board.language(self.root), "ru")
+        self.assertEqual(board.language(self.root), "en")
         self.answer("explore", ["open", "open"])
         manifest = self.root / "input.json"
         r = board.read(manifest)
         r.update(
             stage="directions",
             duration=60,
-            language="en",
+            language="ru",
             directions=[
                 dict(
                     title=n,

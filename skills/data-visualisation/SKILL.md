@@ -1,6 +1,6 @@
 ---
 name: data-visualisation
-description: Translate data into a defensible visual comparison for screen, paper or projection. Use when choosing a chart, plotting a dataset, explaining a measure or adapting a graphic across media. Triggers on data visualization, data visualisation, chart design, dataviz, plot this CSV, statistical graphic, визуализация данных, диаграмма, график.
+description: Translate data into a defensible visual comparison for screen, paper or projection. Use when choosing a chart, plotting a dataset, explaining a measure or adapting a graphic across media. Triggers on data visualization, data visualisation, chart design, dataviz, plot this CSV, statistical graphic.
 handoffs:
   - to: art-direction
     when: the visual concept is open and competing treatments need comparison before rollout

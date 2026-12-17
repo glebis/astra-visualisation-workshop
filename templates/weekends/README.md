@@ -1,7 +1,7 @@
-# Выходные
+# Weekends
 
-Один разворот показывает, как два вида зарегистрированных событий распределяются по часам в субботу и воскресенье. Строка — календарная неделя, колонки — дни. Синее вверх и оранжевое вниз используют один и тот же масштаб. Пустая ячейка означает, что для неё нет строк; ноль ставится явно.
+Compare two types of events by hour on Saturdays and Sundays. Each row represents one weekend. Saturday is on the left and Sunday on the right. Blue bars extend up and orange bars down on a shared scale. An empty hour has no entry. A dot on the baseline means both counts were recorded as zero.
 
-Откройте скачанный [HTML](template.html), замените [учебный CSV](example.csv) и нажмите «Построить». CSV: местная дата субботы или воскресенья, час от 0 до 23, две неотрицательные целые величины. Одна строка на дату и час. [Готовый запрос](PROMPT.md) пригодится, если таблицу нужно собрать из пометок.
+Open the downloaded [template](template.html), choose **Edit data**, replace the [fictional CSV](example.csv) and select **Draw chart**. Use one row per local weekend date and hour. Enter the hour as an integer from 0 to 23 and the two counts as non-negative integers. The first column labels each weekend by its Saturday.
 
-Это реконструкция композиционного приёма на вымышленных данных, не оригинальный отчёт и не измерение усилия или времени работы.
+Try the [short agent exercise](PROMPT.md) to build a smaller table from notes. Its five observations are a separate exercise from the full sample. The graphic recreates a layout with fictional counts. It cannot measure effort or time spent working.

@@ -1,11 +1,11 @@
-# Пластинки
+# Records
 
-В какое время начинались и сколько длились встречи?
+When did meetings start and how long were they scheduled to last?
 
-1. Откройте скачанный [template.html](template.html) в браузере.
-2. Откройте «Изменить таблицу» и поставьте свои обезличенные данные вместо [учебного CSV](example.csv).
-3. Нажмите «Построить», затем экспортируйте SVG или PNG.
+1. Open the downloaded [template](template.html) in a browser.
+2. Select **Edit data** and replace the [sample CSV](example.csv) with your anonymised rows.
+3. Choose **Draw chart**, then **Save SVG** or **Save PNG**.
 
-**Как проверить пример.** Три дуги, 135 минут суммарно, два месяца. Полночь вверху, длина дуги пропорциональна длительности.
+**Check the example.** Three arcs cover 135 scheduled minutes across two months. Midnight is at the top. The angle of each arc represents duration.
 
-[Готовый запрос для Astra или другого агента](PROMPT.md).
+[Copy the prompt for Astra or another agent](PROMPT.md).

@@ -19,6 +19,7 @@ sys.path.insert(0, str(SKILL.parent / "setup/scripts"))
 from humane_setup import artifact_path  # noqa: E402
 import feedback_inbox  # noqa: E402
 
+MESSAGES = json.loads((SKILL / "assets/en.json").read_text(encoding="utf-8"))
 MAX = 8 * 1024**2
 ACTIONS = {
     "references": ("replace", "explore"),
@@ -26,7 +27,7 @@ ACTIONS = {
 }
 
 
-def check(ok, message="Проверьте данные раунда"):
+def check(ok, message=MESSAGES["invalid_round"]):
     if not ok:
         raise ValueError(message)
 
@@ -40,7 +41,7 @@ def save(path, data):
 
 
 def picture(root, data):
-    check(len(data) <= MAX, "Максимум 8 МБ на изображение")
+    check(len(data) <= MAX, MESSAGES["image_too_large"])
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
         ext = "png"
     elif data.startswith(b"\xff\xd8\xff"):
@@ -48,7 +49,7 @@ def picture(root, data):
     elif data.startswith(b"RIFF") and data[8:12] == b"WEBP":
         ext = "webp"
     else:
-        raise ValueError("Нужен PNG, JPEG или WebP")
+        raise ValueError(MESSAGES["image_format"])
     name = hashlib.sha256(data).hexdigest() + "." + ext
     try:
         save(root / name, data)
@@ -93,28 +94,18 @@ def link(value):
     url = urlsplit(string(value))
     check(
         url.scheme in ("http", "https") and url.hostname and not url.username,
-        "Нужна ссылка http или https",
+        MESSAGES["invalid_url"],
     )
     return value
 
 
 def language(root):
-    return read(root / "round-1.json").get("language", "ru")
+    return read(root / "round-1.json").get("language", "en")
 
 
 def localize(text, lang):
-    if lang == "ru":
-        return text
-    translations = read(SKILL / "assets/en.json")
-    # Translate only bundled UI literals, never manifest or feedback content.
-    if text.startswith("<!doctype html>"):
-        text = text.replace('lang="ru"', 'lang="en"')
-        return re.sub(
-            r"""(?<=[>'"])([^'"<>\n]*[А-яёЁ][^'"<>\n]*)(?=[<"'])""",
-            lambda match: translations[match[0]],
-            text,
-        )
-    return translations.get(text, text)
+    # This edition ships an English board. Never rewrite user-supplied content.
+    return text
 
 
 def treatment(item):
@@ -125,7 +116,7 @@ def treatment(item):
 def publish(root, path):
     r = read(path)
     n = latest(root)
-    lang = language(root) if n else r.get("language", "ru")
+    lang = language(root) if n else r.get("language", "en")
     check(
         lang in ("en", "ru") and r.get("language", lang) == lang,
         "Use one session language (en or ru)",
@@ -231,16 +222,16 @@ def publish(root, path):
 
 def submit(root, f):
     n = latest(root)
-    check(f["number"] == n, "Раунд сменился. Обновите страницу.")
+    check(f["number"] == n, MESSAGES["stale_round"])
     r = state(root, n)
-    check(not r["feedback"], "Ответ уже сохранён")
+    check(not r["feedback"], MESSAGES["duplicate_feedback"])
     action = f["action"]
     check(action in ACTIONS[r["stage"]])
     choice = f.get("choice")
     if action == "approve":
         check(
             position(choice, r["directions"]),
-            "Выберите вариант",
+            MESSAGES["missing_direction"],
         )
     if choice is not None:
         check(position(choice, r.get("directions", [])))
@@ -252,18 +243,18 @@ def submit(root, f):
     for field in ("keep", "change"):
         string(f[field])
     added = f["added"]
-    check(isinstance(added, list) and len(added) <= 12, "Не более 12 новых примеров")
+    check(isinstance(added, list) and len(added) <= 12, MESSAGES["reference_limit"])
     if action == "approve":
         check(
             not added
             and not f["change"].strip()
             and all(x["vote"] not in ("exclude", "replace") for x in notes),
-            "Сначала запросите доработку с учётом изменений",
+            MESSAGES["revision_required"],
         )
     if action == "explore":
         check(
             any(x["vote"] in ("open", "keep") for x in notes) or added,
-            "Добавьте пример или повторите подбор",
+            MESSAGES["empty_selection"],
         )
     for item in added:
         string(item["note"])
@@ -312,7 +303,7 @@ class Handler(BaseHTTPRequestHandler):
                 check(
                     self.headers.get("Content-Type") == "application/json"
                     and 0 < size <= 32 * 1024**2,
-                    "Сократите объём вложений до 23 МБ",
+                    MESSAGES["attachment_limit"],
                 )
                 submit(root, json.loads(self.rfile.read(size)))
                 return self.reply(b"{}")
@@ -365,7 +356,7 @@ class Handler(BaseHTTPRequestHandler):
                     localize(
                         str(e)
                         if isinstance(e, ValueError)
-                        else "Не удалось сохранить. Обновите страницу.",
+                        else MESSAGES["save_failed"],
                         language(root),
                     )
                 ).encode(),

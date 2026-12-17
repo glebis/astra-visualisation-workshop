@@ -1,11 +1,11 @@
-# Партитура
+# Score
 
-Как я переходил от одной темы к другой?
+How did I move between topics?
 
-1. Откройте скачанный [template.html](template.html) в браузере.
-2. Откройте «Изменить таблицу» и поставьте свои обезличенные данные вместо [учебного CSV](example.csv).
-3. Нажмите «Построить», затем экспортируйте SVG или PNG.
+1. Open the downloaded [template](template.html) in a browser.
+2. Select **Edit data** and replace the [sample CSV](example.csv) with your anonymised rows.
+3. Choose **Draw chart**, then **Save SVG** or **Save PNG**.
 
-**Как проверить пример.** Три точки на двух дорожках, два перехода и один возврат через 9 минут.
+**Check the example.** Three dots on two tracks show two switches and one return after nine minutes.
 
-[Готовый запрос для Astra или другого агента](PROMPT.md).
+[Copy the prompt for Astra or another agent](PROMPT.md).

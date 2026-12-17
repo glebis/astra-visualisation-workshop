@@ -1,47 +1,57 @@
-# Визуализация года с Astra
+# Year in Review with Astra 6.3 Infographics
 
-**Начните с результата без агента.** Скачайте ZIP и распакуйте. Откройте в браузере [year.html](skills/year-graphics/assets/year.html). На GitHub это исходный HTML, а не работающая страница: скачайте файл или архив. Интернет и подписка для упражнения не нужны.
+**Did I work on my book on three days, or did I just write about it three times?** Give your agent six fictional entries and ask it to draw the difference. You can do the whole exercise in a chat.
 
-1. Нажмите «Три сообщения». Получатся **три точки, два лепестка и один возврат через 9 минут**. [Пошаговое демо](skills/year-graphics/assets/day.html) показывает, из каких строк это берётся.
-2. Выберите «Учебный год» и попробуйте пять готовых макетов: цветы, темы, партитура, пластинки, сравнение источников. Пять образцов SVG лежат рядом в `assets/`.
-3. Нажмите «Изменить таблицу» и вставьте свои строки, либо загрузите CSV. Нажмите «Построить» → «Сохранить SVG» или «Сохранить PNG». [Пример CSV](skills/year-graphics/assets/starter.csv) работает сразу.
+## Start with your agent
 
-Для слабого агента поручите **только** подготовить строки по [схеме](skills/year-traces/SKILL.md) или, если он путает даты, заполните несколько строк вручную. Не просите генерировать график, CSS или код. Дизайн, легенда и экспорт уже реализованы в браузере. На одинаковой таблице будет одинаковое кодирование; подставив свои данные, вы получите тот же макет, а не обязательно те же числа. Для чата без файлов выберите в HTML «Примеры для чата» и используйте вымышленный пример. Личные данные не вставляйте в общий чат.
+Open this repository in your agent’s workspace. In a file-based chat, attach the [data preparation skill](skills/year-traces/SKILL.md), the [graphics skill](skills/year-graphics/SKILL.md) and [six sample rows](templates/topics/example.csv). If your chat cannot read files, paste the two skills and the sample table. No installation or setup wizard is required.
 
-## Шесть самостоятельных шаблонов
+Copy this prompt into a new chat.
 
-Скачайте архив целиком через **Code → Download ZIP**. Каждый шаблон открывается отдельно, уже с выбранным графиком и своим примером. Агент нужен только чтобы подготовить данные или проговорить, что видно, а не чтобы писать код графика.
+> Use the year-traces and year-graphics skills. Work only with the fictional rows in `templates/topics/example.csv` or the sample I supplied. Do not search my files or accounts.
+>
+> For each topic and month, compare the number of entries with the number of distinct days. Make one labelled graphic with both counts on a common scale. Show how you counted Book in March, including any repeated date. Check each plotted value against the rows. Give me an SVG or standalone HTML file if you can, or draw a labelled text chart in chat. Finish with one observation and one question the records cannot answer.
 
-| Макет | Вопрос | Файлы |
-|---|---|---|
-| [Цветы](templates/flowers/) | Сколько разных дел я затрагивал за месяц? | [HTML](templates/flowers/template.html) · [CSV](templates/flowers/example.csv) · [запрос](templates/flowers/PROMPT.md) |
-| [Темы](templates/topics/) | Что возвращалось из месяца в месяц? | [HTML](templates/topics/template.html) · [CSV](templates/topics/example.csv) · [запрос](templates/topics/PROMPT.md) |
-| [Партитура](templates/score/) | Как я переходил от одной темы к другой? | [HTML](templates/score/template.html) · [CSV](templates/score/example.csv) · [запрос](templates/score/PROMPT.md) |
-| [Пластинки](templates/records/) | В какое время начинались и сколько длились встречи? | [HTML](templates/records/template.html) · [CSV](templates/records/example.csv) · [запрос](templates/records/PROMPT.md) |
-| [Два источника](templates/cross/) | Что есть только в календаре или только в заметках? | [HTML](templates/cross/template.html) · [CSV](templates/cross/example.csv) · [запрос](templates/cross/PROMPT.md) |
-| [Выходные](templates/weekends/) | Как два типа событий распределяются по часам в субботу и воскресенье? | [HTML](templates/weekends/template.html) · [CSV](templates/weekends/example.csv) · [запрос](templates/weekends/PROMPT.md) |
+**Check the result.** Book has three March entries on two dates, 2 and 9 March. In April, Book has one entry on one day and Course has two entries on two days. The two Book entries on 2 March count separately as entries and together as one day. The table cannot tell you how long you spent writing.
 
-Для работы только в чате откройте нужный «запрос» и скопируйте его с учебным CSV. Перед публикацией своей картинки прочтите контрольный результат; не отправляйте агенту личные тексты или имена.
+For a second pass, choose a question you care about and use five to fifteen anonymised rows from one source. Pick a period and time zone. Leave out names, message bodies, links and sensitive subjects. Share only what you are comfortable sending to your agent. You can stay with fictional data throughout. The exercise works with any agent that can follow the supplied instructions.
 
-## Скиллы в архиве
+## Which skill should I give the agent?
 
-| Скилл | Когда открывать |
+| Skill | When it helps |
 |---|---|
-| [year-traces](skills/year-traces/SKILL.md) | Очистить выбранные записи и получить компактный обезличенный CSV. |
-| [year-graphics](skills/year-graphics/SKILL.md) | Выбрать способ визуализации и не перепутать единицы. Внутри пять рабочих шаблонов; «Маршруты» здесь метод и упражнение, не шестая вкладка. |
-| [year-experiment](skills/year-experiment/SKILL.md) | Превратить наблюдение в одно обратимое действие на неделю. |
-| [data-visualisation](skills/data-visualisation/SKILL.md) | Проверить шкалы, кодирование, пропуски и достоверность вывода. |
-| [editorial-design](skills/editorial-design/SKILL.md) | Собрать из данных печатную страницу, слайды или отчёт для чтения. |
-| [art-direction](skills/art-direction/SKILL.md) | Найти визуальную идею и проверить первый взгляд, поля, иерархию и роль цвета. |
-| [data-motion](skills/data-motion/SKILL.md) | Показать одну единицу, собрать её в целое и спланировать короткое видео. |
-| [narrative-scrollytelling](skills/narrative-scrollytelling/SKILL.md) | Разложить историю на шаги и решить, когда открывать новый слой данных. |
+| [Year traces](skills/year-traces/SKILL.md) | Prepare a small table, define one event and check what is missing. |
+| [Year graphics](skills/year-graphics/SKILL.md) | Choose a visual form, draw it and check the units. The [design guide](skills/year-graphics/references/designs.md) includes a directed routes exercise. |
+| [Year experiment](skills/year-experiment/SKILL.md) | Turn one observation into a reversible change to try for a week. |
+| [Data visualisation](skills/data-visualisation/SKILL.md) | Check scales, visual encoding, missing data and the claim behind a graphic. |
+| [Editorial design](skills/editorial-design/SKILL.md) | Shape the result into a page, a slide sequence or a report. |
+| [Art direction](skills/art-direction/SKILL.md) | Compare visual ideas and check hierarchy, margins and colour. The optional [interactive board](skills/art-direction/references/board.md) uses additional Humane setup helpers. |
+| [Data motion](skills/data-motion/SKILL.md) | Introduce one mark and build up to a complete chart in a short video. |
+| [Narrative scrollytelling](skills/narrative-scrollytelling/SKILL.md) | Optional. Plan a scrolling story when the reader benefits from seeing the evidence in stages. |
 
-Чтобы попробовать с агентом, откройте распакованную папку как рабочую директорию или приложите нужный `SKILL.md`. Файлы `references/`, `assets/` и `scripts/` сохраняйте рядом со скиллом. Начинайте с [нейтрального теста](TEST-PROMPT.md).
+Keep each skill’s references, assets and scripts alongside its SKILL.md when copying folders. For a fresh chat with a different example, try the [test exercise](TEST-PROMPT.md).
 
-## Дополнительные скиллы
+## Optional browser examples
 
-Уже есть в Humane: [layout-rules](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/layout-rules), [typography](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/typography), [ux-writing](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/ux-writing), [design-tokens](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/design-tokens), [brandkit](https://github.com/glebis/humane-agentic-design/tree/main/humane-craft/skills/brandkit), [jtbd](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/jtbd), [persona-review](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/persona-review) и [respondent-panel](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/respondent-panel). Для отчётов есть [tufte-report](https://github.com/glebis/claude-skills/tree/main/tufte-report). [wispr-analytics](https://github.com/glebis/claude-skills/tree/main/wispr-analytics) нужен только для собственных данных; не публикуйте сырой экспорт или фрагменты диктовки. `print-production` обсуждался как идея, не включён как готовый скилл.
+GitHub displays HTML source. Download the raw HTML file you want and open it locally in a browser. The examples work offline without a subscription. You can also use the prompts and CSVs directly with your agent.
 
-## Проверка и публикация
+- [Step through three messages](skills/year-graphics/assets/day.html) to see three points, two petals and one return after nine minutes.
+- [Explore a fictional year](skills/year-graphics/assets/year.html) with five chart views, 14 chat prompts and downloadable skills. Try **Three messages** or **Sample year**. Use **Edit data** and **Draw chart** to change the table, then save an SVG or PNG. The [starter CSV](skills/year-graphics/assets/starter.csv) and [five SVG examples](skills/year-graphics/references/designs.md) are ready to inspect.
+- Each standalone template below opens with its own sample. Weekends uses hourly counts and a separate CSV format.
 
-`python3 smoke.py` проверяет комплект без сети (Python 3, без зависимостей). Сам воркшоп не требует Python. В репозитории только учебный комплект. Материалы для ведущего, записи, персональный атлас и реальные логи в комплект не входят. Не добавляйте уже опубликованные Humane-скиллы в другой маркетплейс без необходимости; каталог связывает их с оригиналами.
+| Template | Question | Files |
+|---|---|---|
+| [Flowers](templates/flowers/) | How many distinct topics did I work on each month? | [HTML](templates/flowers/template.html) · [CSV](templates/flowers/example.csv) · [Prompt](templates/flowers/PROMPT.md) |
+| [Topics](templates/topics/) | What kept coming back from month to month? | [HTML](templates/topics/template.html) · [CSV](templates/topics/example.csv) · [Prompt](templates/topics/PROMPT.md) |
+| [Score](templates/score/) | How did I move between topics? | [HTML](templates/score/template.html) · [CSV](templates/score/example.csv) · [Prompt](templates/score/PROMPT.md) |
+| [Records](templates/records/) | When did meetings start and how long were they scheduled to last? | [HTML](templates/records/template.html) · [CSV](templates/records/example.csv) · [Prompt](templates/records/PROMPT.md) |
+| [Two sources](templates/cross/) | What appeared only in my calendar or only in my notes? | [HTML](templates/cross/template.html) · [CSV](templates/cross/example.csv) · [Prompt](templates/cross/PROMPT.md) |
+| [Weekends](templates/weekends/) | How do two types of events vary by hour on Saturdays and Sundays? | [HTML](templates/weekends/template.html) · [CSV](templates/weekends/example.csv) · [Prompt](templates/weekends/PROMPT.md) |
+
+## Further resources
+
+Related Humane skills include [layout-rules](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/layout-rules), [typography](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/typography), [ux-writing](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/ux-writing), [design-tokens](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/design-tokens), [brandkit](https://github.com/glebis/humane-agentic-design/tree/main/humane-craft/skills/brandkit), [jtbd](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/jtbd), [persona-review](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/persona-review), [respondent-panel](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/respondent-panel). For reports, see [tufte-report](https://github.com/glebis/claude-skills/tree/main/tufte-report). Use [wispr-analytics](https://github.com/glebis/claude-skills/tree/main/wispr-analytics) only with your own data. Keep raw exports and dictated text private. The proposed `print-production` skill is outside this kit.
+
+## Check the kit
+
+Run `python3 smoke.py` from the repository root for offline checks using only the Python standard library. The workshop itself requires no Python. Keep this repository limited to participant materials and fictional examples. Leave private logs, recordings, personal reports and host notes out of commits. Link to the original Humane skills when sharing the catalogue.

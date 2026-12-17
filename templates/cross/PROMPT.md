@@ -1,15 +1,15 @@
-# Два источника
+# Two sources · Prompt for Astra or another agent
 
-Работай только с учебной таблицей ниже. Не открывай мои файлы, аккаунты или интернет. Сопоставь источники по паре дата + тема. Получи три числа и проверь их сумму. Совпадение в обоих журналах не доказывает, что это одно событие.
+Use only the fictional table below. Stay offline and do not open my files or accounts. Match the sources by date and topic. Count pairs in each of the three groups and check the sum. Explain why matching labels and dates cannot prove two records describe the same event.
 
-Верни CSV с теми же полями и короткую контрольную сумму. Не генерируй график или CSS: я открою готовый template.html и подставлю CSV в «Изменить таблицу».
+Return CSV with the same fields and a short check of the counts. I will paste it into **Edit data** in the existing template, so leave the drawing and CSS to the template.
 
 ```csv
 date,topic,source,time,minutes
-2026-04-03,Книга,календарь,09:00,45
-2026-04-03,Книга,заметки,,
-2026-04-04,Курс,календарь,10:04,30
-2026-04-05,Выставка,заметки,,
+2026-04-03,Book,calendar,09:00,45
+2026-04-03,Book,notes,,
+2026-04-04,Course,calendar,10:04,30
+2026-04-05,Exhibition,notes,,
 ```
 
-Проверка для участника: Только календарь — 1, в обоих — 1, только заметки — 1. Всего 3 разные пары «дата и тема».
+**Check your result.** One pair appears only in the calendar, one in both sources and one only in notes. That gives three distinct date–topic pairs.

@@ -1,11 +1,11 @@
-# Два источника
+# Two sources
 
-Что есть только в календаре или только в заметках?
+What appeared only in my calendar or only in my notes?
 
-1. Откройте скачанный [template.html](template.html) в браузере.
-2. Откройте «Изменить таблицу» и поставьте свои обезличенные данные вместо [учебного CSV](example.csv).
-3. Нажмите «Построить», затем экспортируйте SVG или PNG.
+1. Open the downloaded [template](template.html) in a browser.
+2. Select **Edit data** and replace the [sample CSV](example.csv) with your anonymised rows.
+3. Choose **Draw chart**, then **Save SVG** or **Save PNG**.
 
-**Как проверить пример.** Только календарь — 1, в обоих — 1, только заметки — 1. Всего 3 разные пары «дата и тема».
+**Check the example.** One pair appears only in the calendar, one in both sources and one only in notes. That gives three distinct date–topic pairs.
 
-[Готовый запрос для Astra или другого агента](PROMPT.md).
+[Copy the prompt for Astra or another agent](PROMPT.md).

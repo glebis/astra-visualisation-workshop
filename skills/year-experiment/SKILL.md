@@ -1,19 +1,19 @@
 ---
 name: year-experiment
-description: Превратить наблюдение из личной инфографики в маленькое обратимое изменение на ближайшую неделю. Применяй после разбора года, когда человек выбирает повторяющуюся задачу или проверяет, что случилось с отложенным проектом.
+description: Turn an observation from a personal chart into a small reversible change for the coming week. Use after a review when someone wants to explore a repeated task or check what happened to a project they put aside.
 ---
 
-# Что я поменяю сегодня
+# What can I try today?
 
-Попроси назвать одно наблюдение и то, каким период запомнился до просмотра. Достаточно пересказа, файлы не нужны. Если человеку неприятно продолжать, предложи остановиться или взять нейтральный учебный случай.
+Ask for one observation and what the participant remembers thinking before seeing the chart. A short description is enough. No files are needed. If the review feels uncomfortable, offer to pause or switch to a neutral fictional example.
 
-1. Повтори проверяемый факт с периодом, источником и единицей. Отдели его от объяснения. Предложи одно другое объяснение, включая смену инструмента.
-2. Для повторяющейся задачи уточни, что человек хочет сохранить и что каждый раз приходится начинать с нуля. Для исчезнувшей темы спроси, был ли результат, переезд в другую систему, осознанная пауза или желание вернуться. Не считай продолжение обязательным.
-3. Предложи одно обратимое действие на две минуты, выполнимое прямо сейчас, и дай готовую заготовку. Например, если трудно вернуться к черновику, предложи дописать в него «Я остановился на … Следующее действие … Нужный файл …». Если дело решено закрыть, предложи одну строку о результате и причине закрытия.
-4. Сформулируй проверку через семь дней с признаком пользы и условием отмены. Спроси, что участник действительно успел сделать. Без ответа называй это планом. Ничего не меняй в календаре, задачах и файлах, не отправляй сообщения без прямой просьбы.
+1. Restate the observable fact with its period, source and unit. Separate it from the explanation. Offer one alternative, such as a change of tools.
+2. For a repeated task, ask what is worth keeping and what the participant has to recreate each time. For a topic that disappears, ask whether the work finished, moved elsewhere, paused deliberately or still matters. Leave room to let it go.
+3. Suggest one reversible action that takes two minutes now. Give them something ready to use. For a hard-to-resume draft, offer “I stopped at … My next step is … The file I need is …” To close a project, suggest one line recording the outcome and reason for closing it.
+4. Set a check for seven days from now. Agree on a sign of improvement and when to revert. Ask what the participant actually did. Until they confirm, describe it as a plan. Do not edit files, tasks or calendars, or send messages without an explicit request.
 
-Выдай короткую карточку от первого лица с незаполненными местами там, где решения ещё нет.
+Return a short first-person card. Leave undecided details blank.
 
-> Я думал(а) … В записях за … вижу … За пределами записей осталось …
-> Когда …, я попробую … Первый шаг сейчас …
-> Через неделю проверю … Если …, верну прежний способ.
+> I thought … The records for … show … What they miss is …
+> When … I’ll try … My first step today is …
+> In a week I’ll check … If … I’ll go back to my previous approach.

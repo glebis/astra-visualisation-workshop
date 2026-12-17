@@ -1,8 +1,9 @@
 # Interactive board
 
 The board is a local exchange with the running agent. It has no model or
-background worker of its own. Set `language` on the first manifest to `en` or `ru` to match the
-content. Later rounds inherit it. Older sessions default to Russian. Keep one session name per decision.
+background worker of its own. The board and its messages are in English. Use `en` for the first manifest. Later rounds inherit the setting. The reader also accepts legacy `ru` manifests and preserves user content. Keep one session name per decision.
+
+The optional board server uses the [Humane setup helpers](https://github.com/glebis/humane-agentic-design/tree/main/humane/skills/setup/scripts). Put that directory on `PYTHONPATH` before running the server or its tests. The workshop exercises work without it.
 
 ## Start with visible evidence
 

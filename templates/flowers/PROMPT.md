@@ -1,15 +1,15 @@
-# Цветы
+# Flowers · Prompt for Astra or another agent
 
-Работай только с учебной таблицей ниже. Не открывай мои файлы, аккаунты или интернет. Сосчитай уникальные темы по месяцам и назови правило дедупликации. Сохрани даты и названия. Покажи, что Книга в апреле даёт только один лепесток.
+Use only the fictional table below. Stay offline and do not open my files or accounts. Count distinct topics by month. Explain how you handle duplicates and why Book gets one petal in April. Keep the dates and labels.
 
-Верни CSV с теми же полями и короткую контрольную сумму. Не генерируй график или CSS: я открою готовый template.html и подставлю CSV в «Изменить таблицу».
+Return CSV with the same fields and a short check of the counts. I will paste it into **Edit data** in the existing template, so leave the drawing and CSS to the template.
 
 ```csv
 date,topic,source,time,minutes
-2026-04-03,Книга,агент,10:00,
-2026-04-03,Курс,агент,10:04,
-2026-04-03,Книга,агент,10:09,
-2026-05-04,Курс,агент,14:00,
+2026-04-03,Book,agent,10:00,
+2026-04-03,Course,agent,10:04,
+2026-04-03,Book,agent,10:09,
+2026-05-04,Course,agent,14:00,
 ```
 
-Проверка для участника: Апрель — 2 уникальные темы, май — 1. Повтор темы не добавляет лепесток.
+**Check your result.** April has two topics and May has one. A repeated topic adds no extra petal.
