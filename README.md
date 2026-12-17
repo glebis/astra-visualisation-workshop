@@ -2,6 +2,8 @@
 
 **Did I work on my book on three days, or did I just write about it three times?** Give your agent six fictional entries and ask it to draw the difference. You can do the whole exercise in a chat.
 
+[See the results gallery](#results-gallery) · [Browse the six templates](#optional-browser-examples)
+
 ## Start with your agent
 
 Open this repository in your agent’s workspace. In a file-based chat, attach the [data preparation skill](skills/year-traces/SKILL.md), the [graphics skill](skills/year-graphics/SKILL.md) and [six sample rows](templates/topics/example.csv). If your chat cannot read files, paste the two skills and the sample table. No installation or setup wizard is required.
@@ -47,6 +49,52 @@ GitHub displays HTML source. Download the raw HTML file you want and open it loc
 | [Records](templates/records/) | When did meetings start and how long were they scheduled to last? | [HTML](templates/records/template.html) · [CSV](templates/records/example.csv) · [Prompt](templates/records/PROMPT.md) |
 | [Two sources](templates/cross/) | What appeared only in my calendar or only in my notes? | [HTML](templates/cross/template.html) · [CSV](templates/cross/example.csv) · [Prompt](templates/cross/PROMPT.md) |
 | [Weekends](templates/weekends/) | How do two types of events vary by hour on Saturdays and Sundays? | [HTML](templates/weekends/template.html) · [CSV](templates/weekends/example.csv) · [Prompt](templates/weekends/PROMPT.md) |
+
+## Results gallery
+
+These screenshots show the fictional year and the six standalone templates, each with its own sample data. Select any chart to see it at full size.
+
+### A year in flowers
+
+April has nine petals and August has two. Each petal represents a different topic recorded that month. [Explore the sample year](skills/year-graphics/assets/year.html) · [Inspect the data](skills/year-graphics/assets/example.csv)
+
+[![Twelve monthly flowers with one petal per topic. April has the most topics at nine and August the fewest at two.](screenshots/sample-year.png)](screenshots/sample-year.png)
+
+### Flowers
+
+What happens when a topic repeats? April has three entries but only two petals because Book appears twice. [Try the Flowers exercise](templates/flowers/PROMPT.md)
+
+[![April has two petals and May has one. Small rings mark the ten months without recorded topics.](screenshots/flowers.png)](screenshots/flowers.png)
+
+### Topics
+
+This is the distinct-days half of the [opening exercise](#start-with-your-agent). The two Book entries on 2 March share a single day. [Try the Topics exercise](templates/topics/PROMPT.md)
+
+[![A grid shows Book on two days in March and one in April, and Course on two days in April.](screenshots/topics.png)](screenshots/topics.png)
+
+### Score
+
+Follow the line from Book to Course and back. The return took nine minutes. The spacing shows message order, so read the timestamps for elapsed time. [Try the Score exercise](templates/score/PROMPT.md)
+
+[![Three connected dots trace Book at 10:00, Course at 10:04 and Book again at 10:09.](screenshots/score.png)](screenshots/score.png)
+
+### Records
+
+Read each disc as a 24-hour clock. The three calendar events add up to 135 scheduled minutes. [Try the Records exercise](templates/records/PROMPT.md)
+
+[![Monthly clock faces show two April events starting at 09:00 and 16:00 and one May event starting at 10:00. Arc length shows duration.](screenshots/records.png)](screenshots/records.png)
+
+### Two sources
+
+Book appears in both the calendar and the notes on 3 April. A shared date and topic alone cannot tell us whether the entries describe the same event. [Try the Two sources exercise](templates/cross/PROMPT.md)
+
+[![Three equal bars show one date and topic pair in each group. Course appears only in the calendar, Book in both sources and Exhibition only in notes.](screenshots/cross.png)](screenshots/cross.png)
+
+### Weekends
+
+Compare Saturdays on the left with Sundays on the right. The sample covers 81 recorded hours across eight weekends. A blank hour means the count is unknown. [Try the shorter Weekends exercise](templates/weekends/PROMPT.md) · [Use the full sample](templates/weekends/example.csv)
+
+[![Eight rows of hourly counts for Saturdays and Sundays in April and May. Blue bars rise above the baseline and orange bars extend below it.](screenshots/weekends.png)](screenshots/weekends.png)
 
 ## Further resources
 
