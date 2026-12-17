@@ -14,7 +14,20 @@ Copy this prompt into a new chat.
 >
 > For each topic and month, compare the number of entries with the number of distinct days. Make one labelled graphic with both counts on a common scale. Show how you counted Book in March, including any repeated date. Check each plotted value against the rows. Give me an SVG or standalone HTML file if you can, or draw a labelled text chart in chat. Finish with one observation and one question the records cannot answer.
 
-**Check the result.** Book has three March entries on two dates, 2 and 9 March. In April, Book has one entry on one day and Course has two entries on two days. The two Book entries on 2 March count separately as entries and together as one day. The table cannot tell you how long you spent writing.
+<details>
+<summary>Show the worked example and check your counts</summary>
+
+[![Paired bars compare entries and distinct days. Book has three entries on two days in March and one entry on one day in April. Course has two entries on two days in April.](screenshots/entries-and-days.png)](screenshots/entries-and-days.png)
+
+[Download the standalone HTML from GitHub’s raw file view](examples/entries-and-days.html) · [Check the six rows](templates/topics/example.csv)
+
+**Count by hand.** Book appears on 2 March, 2 March and 9 March. Counting rows gives three entries. Counting each date once gives two days. In April, Book appears on 1 April and Course appears on 1 and 6 April.
+
+**What stands out?** Only Book in March changes when we switch from entries to days. The sample has no March rows for Course, so we leave that combination out.
+
+**What’s still unknown?** How much time did you spend writing on either day?
+
+</details>
 
 For a second pass, choose a question you care about and use five to fifteen anonymised rows from one source. Pick a period and time zone. Leave out names, message bodies, links and sensitive subjects. Share only what you are comfortable sending to your agent. You can stay with fictional data throughout. The exercise works with any agent that can follow the supplied instructions.
 
@@ -52,7 +65,7 @@ GitHub displays HTML source. Download the raw HTML file you want and open it loc
 
 ## Results gallery
 
-These screenshots show the fictional year and the six standalone templates, each with its own sample data. Select any chart to see it at full size.
+Start with the [worked comparison](screenshots/entries-and-days.png) from the opening exercise, or explore the fictional year and six standalone templates below. Each uses its own sample data. Select any chart to see it at full size.
 
 ### A year in flowers
 

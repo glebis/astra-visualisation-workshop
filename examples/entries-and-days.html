@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Three entries, two days · Astra workshop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdfefa;color:#142d3c;font:19px/1.4 "Helvetica Neue",Arial,sans-serif}
+main{max-width:920px;margin:auto;padding:32px 38px}
+p{margin:0}
+h1{font:normal clamp(30px,5.6vw,52px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:0 0 8px}
+.source,small,footer{color:#496072}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:24px 0 18px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid #cad7df}
+th:first-child{width:30%}
+small{display:block;font-weight:400;font-size:16px}
+td{font-weight:bold;font-size:24px}
+.marks{display:inline-flex;vertical-align:middle;align-items:center;width:70%;gap:7%;margin-right:5%}
+i{display:block;width:26%;height:18px;border-radius:2px;background:#2851bd}
+.days i{background:#14745f}
+.entries,.entries-label{color:#2449b0}
+.days,.days-label{color:#106c58}
+footer{font-size:16px;margin-top:8px}
+@media(max-width:620px){
+ main{padding:20px 14px}body,td{font-size:16px}small,footer,.source{font-size:14px}
+ thead th{font-size:14px;vertical-align:bottom}i{height:13px}
+}
+</style>
+<main>
+<h1>Three entries, two days</h1>
+<p class="source">Six fictional notes · 2 March – 6 April 2026</p>
+<table aria-label="Entries and distinct dates by topic and month. Each bar segment counts as one.">
+<thead><tr><th scope="col">Topic</th><th scope="col" class="entries-label">Entries</th><th scope="col" class="days-label">Distinct days</th></tr></thead>
+<tbody>
+<tr><th scope="row">Book<small>March</small></th><td class="entries"><span class="marks" aria-hidden="true"><i></i><i></i><i></i></span>3</td><td class="days"><span class="marks" aria-hidden="true"><i></i><i></i></span>2</td></tr>
+<tr><th scope="row">Book<small>April</small></th><td class="entries"><span class="marks" aria-hidden="true"><i></i></span>1</td><td class="days"><span class="marks" aria-hidden="true"><i></i></span>1</td></tr>
+<tr><th scope="row">Course<small>April</small></th><td class="entries"><span class="marks" aria-hidden="true"><i></i><i></i></span>2</td><td class="days"><span class="marks" aria-hidden="true"><i></i><i></i></span>2</td></tr>
+</tbody></table>
+<p><strong>Book in March.</strong> Two notes on 2 March and one on 9 March give three entries on two dates.</p>
+<footer>Each block counts as one. Only months with a recorded entry for that topic are shown.</footer>
+</main>
+</html>
